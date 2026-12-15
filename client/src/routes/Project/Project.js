@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {Link} from 'react-router-dom';
-import FilterResults from 'react-filter-search';
 // import * as FaIcons from 'react-icons/fa';
 
 // import SectionTitle from '../../components/SectionTitle/SectionTitle';
@@ -8,6 +7,12 @@ import FilterResults from 'react-filter-search';
 
 import projectData from '../../assets/data/project';
 import './Project.css';
+
+/** Case-insensitive match of the search text against every string field of a project (replaces react-filter-search). */
+function matches(project, search) {
+    const q = search.trim().toLowerCase();
+    return !q || JSON.stringify(project).toLowerCase().includes(q);
+}
 
 function Project() {
     const [search, setSearch] = useState('');
@@ -25,17 +30,16 @@ function Project() {
 
         <section aria-label='project result gallery' id='gallery'>
             <div className='gallery-container'>
-                <FilterResults
-                    value={search}
-                    data={projectData}
-                    renderResults={results => (
+                {(() => {
+                    const results = projectData.filter(p => matches(p, search));
+                    return (
                     <>
                         {results.map(i => (
                             <div key={i.id} className='card-container'> {/* animated-border */}
                             {/* // <pre>{JSON.stringify(i, null, 2)}</pre> */}
                                 <div>
                                     <Link to={i.path.demo}>
-                                        <img className='card-image' src={i.img} alt={i.title} loading='lazy'></img>
+                                        {i.img ? <img className='card-image' src={i.img} alt={i.title} loading='lazy'></img> : null}
                                     </Link>
 
                                     <div className='card-header'>
@@ -69,8 +73,8 @@ function Project() {
                             </div>
                         ))}
                     </>
-                    )}
-                />
+                    );
+                })()}
             </div>
         </section>
     </>

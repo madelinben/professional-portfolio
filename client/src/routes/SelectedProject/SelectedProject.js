@@ -16,7 +16,7 @@ function Profile(props) {
     const [id, setID] = useState(props.match.params.selected);
     const [data, setData] = useState(projectData.find((project) => project.id === id));
     
-    const [source, setSource] = useState(`${process.env.PUBLIC_URL}/repo/`);
+    const [source, setSource] = useState(`${import.meta.env.BASE_URL}repo/`);
 
     // const [markdown, setMarkdown] = useState(`../../assets/markdown/${id}/README.md`);
     const [markdown, setMarkdown] = useState(data.path.readme);
